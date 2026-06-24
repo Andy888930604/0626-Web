@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<article style="max-width: 500px; margin: 2rem auto;">
+    <h3>管理員登入</h3>
+    <form method="POST" action="{{ url_for('login') }}">
+        {{ form.hidden_tag() }}
+        
+        <label for="username">
+            {{ form.username.label }}
+            {{ form.username(placeholder="請輸入管理員帳號") }}
+            {% if form.username.errors %}
+                <small style="color: red;">{{ form.username.errors[0] }}</small>
+            {% endif %}
+        </label>
+
+        <label for="password">
+            {{ form.password.label }}
+            {{ form.password(placeholder="請輸入密碼") }}
+            {% if form.password.errors %}
+                <small style="color: red;">{{ form.password.errors[0] }}</small>
+            {% endif %}
+        </label>
+
+        {{ form.submit() }}
+    </form>
+</article>
+{% endblock %}

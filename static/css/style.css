@@ -1,0 +1,15 @@
+/* 微調客戶列表表格內的按鈕與表單，使其寬度與高度更和諧 */
+table button, 
+table .button,
+table a[role="button"] {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+    margin-bottom: 0;
+    display: inline-block;
+}
+
+/* 讓表格內的刪除表單不會佔用多餘空間 */
+table form {
+    margin: 0;
+    display: inline-block;
+}

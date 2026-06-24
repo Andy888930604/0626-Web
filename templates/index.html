@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<article>
+    <hgroup>
+        <h2>歡迎使用客戶管理系統</h2>
+        <p>本系統提供完整、安全的客戶資料 CRUD 管理功能。</p>
+    </hgroup>
+    <p>系統特色：採用 SQLite 資料庫儲存、Flask-WTF 全面表單驗證與 CSRF 安全防護，並搭載 Pico CSS 響應式優雅介面。</p>
+    
+    {% if not session.get('user') %}
+        <p><a href="{{ url_for('login') }}" role="button">立即登入系統</a></p>
+    {% else %}
+        <p><a href="{{ url_for('customer_list') }}" role="button">進入客戶管理後台</a></p>
+    {% endif %}
+</article>
+{% endblock %}

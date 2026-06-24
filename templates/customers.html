@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2>客戶資料列表</h2>
+    <a href="{{ url_for('customer_add') }}" role="button" class="outline">＋ 新增客戶資料</a>
+</header>
+
+{% if customers %}
+    <div class="overflow-auto">
+        <table>
+            <thead>
+                <tr>
+                    <th>客戶編號</th>
+                    <th>姓名</th>
+                    <th>電子郵件</th>
+                    <th>聯絡電話</th>
+                    <th>地址</th>
+                    <th style="text-align: center;">操作功能</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td><code>{{ customer.cid }}</code></td>
+                    <td>{{ customer.cname }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.phone }}</td>
+                    <td>{{ customer.address or '---' }}</td>
+                    <td>
+                        <div style="display: flex; gap: 0.5rem; justify-content: center;">
+                            <a href="{{ url_for('customer_edit', cid=customer.cid) }}" role="button" class="secondary style-btn">編輯</a>
+                            
+                            <form action="{{ url_for('customer_delete', cid=customer.cid) }}" method="POST" onsubmit="return confirm('確定要刪除此客戶嗎？');" style="margin: 0;">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="contrast outline">刪除</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <article style="text-align: center;">
+        <p>目前資料庫中尚無任何客戶資料。</p>
+    </article>
+{% endif %}
+
+<style>
+    /* 修正 Pico CSS 在表格內按鈕過大的微調 */
+    .style-btn, table button {
+        padding: 0.25rem 0.75rem;
+        font-size: 0.85rem;
+        margin-bottom: 0;
+    }
+</style>
+{% endblock %}
